@@ -92,6 +92,7 @@ Board: `board_url`. Load the `ArtifactData` tool (ToolSearch "select:ArtifactDat
 - **Complete run** (every enabled source searched or truly blocked): run `python -I "${CLAUDE_PLUGIN_ROOT}/scripts/scan_window.py" jobscan.config.md --mark-success`.
 - **Usage limit hit mid-run:** save what was found (steps 7–9 for the jobs already scored), mark the section heading `stopped: usage limit`, list the sources not reached, and do **not** run `--mark-success`, so the next scan covers this window again.
 - **Failed run** (Chrome unreachable, config missing): don't run `--mark-success`.
+- **Record the run on the board, every run** (complete, stopped or failed; the board header shows it as "Last ran"): `ArtifactData` `get` collection `meta`, doc `lastRun`, then `set` it (pass its `version` as `if_version` if it exists) with `{at: <now, ISO 8601 with offset>, run: "HH:MM" or "on demand", newJobs: <jobs written this run>, status: "complete" | "partial" | "failed"}`. Skip it if `board_url` is empty; if the write fails, say so in the report.
 - Close the tabs this run opened.
 - If `notify` is true: one desktop notification (ToolSearch "select:PushNotification", status "proactive"; skip it if unavailable), under 200 characters: "Jobscan: N meet your bar, M new total" plus the top job if any, or the block/stop/failure.
 - Report in 3 lines: counts by tier, top 3 jobs (company, title, Want/Match), sources searched (X of Y) with any blocks.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+- The board shows when jobscan last ran ("Last ran: Sun, Nov 29, 12:14 PM (12:00 run, 2 new)"), so an empty list reads as "no new jobs", not "the scan didn't run". Every scan records itself in the board's `meta/lastRun` doc, even with no new jobs or a failure.
+- Board version 0.1.4 (boards republish themselves).
+
 ## 0.1.3
 - Apply runs end to end: an Apply click is the go-ahead, so a failed filter or low tier is mentioned once and the job is built anyway; it stops only for a sign-in, a consent, a sensitive answer or Submit, or a hard conflict on the form (e.g. relocation).
 - Batches: several queued jobs are read first, asked about in one batch of questions, and filled in order of urgency, with every apply page opened early so the user can sign in to all at once.

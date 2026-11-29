@@ -1,6 +1,6 @@
 <title>Jobscan Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="jobscan-board-version" content="0.1.3">
+<meta name="jobscan-board-version" content="0.1.4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -45,6 +45,8 @@ header.top { padding-block: 24px 12px; display: flex; flex-wrap: wrap; align-ite
 h1 { font-size: 26px; font-weight: 700; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 .sub { color: var(--muted); margin: 2px 0 0; }
 .summary { font-family: var(--font-data); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta { display: flex; flex-direction: column; gap: 2px; }
+.lastrun { color: var(--ink); font-weight: 600; }
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
 .bar .wrap { padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -107,7 +109,10 @@ main { padding-block: 16px 48px; }
       <h1 id="board-title">Jobscan Board</h1>
       <p class="sub">New jobs from your scans, ranked by Want + Match. Shortlist the ones worth applying to.</p>
     </div>
-    <div class="summary" id="summary">Loading jobs…</div>
+    <div class="meta">
+      <div class="summary lastrun" id="lastRun">Last ran: checking…</div>
+      <div class="summary" id="summary">Loading jobs…</div>
+    </div>
   </header>
 </div>
 
@@ -161,6 +166,16 @@ main { padding-block: 16px 48px; }
   // The default "fit" bar comes from settings/board (written by /jobscan:setup). No settings: show every job.
   const unverified = (j) => Array.isArray(j.flags) && j.flags.includes("match unverified");
   // The fit bar narrows only the "To review" list: jobs you shortlisted, queued, applied to or skipped always show and count.
+  const lastRunText = (r) => {
+    const d = r && r.at ? new Date(r.at) : null;
+    if (!d || isNaN(d)) return "Last ran: not recorded yet";
+    let s = "Last ran: " + d.toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    const bits = [];
+    if (r.run) bits.push(r.run + " run");
+    if (typeof r.newJobs === "number") bits.push(r.newJobs + " new");
+    if (r.status && r.status !== "complete") bits.push(r.status);
+    return bits.length ? s + " (" + bits.join(", ") + ")" : s;
+  };
   const fits = (j) => state.fit === "all" || !state.bar || unverified(j) || (j.status || "new") !== "new" || ((Number(j.want) || 0) >= state.bar.want && (Number(j.match) || 0) >= state.bar.match);
   let db = null;
   const $ = (id) => document.getElementById(id);
@@ -356,6 +371,7 @@ main { padding-block: 16px 48px; }
     db = window.claude && window.claude.use ? await window.claude.use("db") : null;
     if (!db) {
       $("summary").textContent = "Board unavailable";
+      $("lastRun").textContent = "";
       $("list").innerHTML = '<div class="note">Sign in to claude.ai to see your job board. The same lists are in applications/jobscan/ in your jobscan folder.</div>';
       return;
     }
@@ -384,6 +400,10 @@ main { padding-block: 16px 48px; }
       clearTimeout(timer);
       $("summary").textContent = "The job data stopped loading. Reopen the page.";
     });
+    db.collection("meta").onSnapshot((snap) => {
+      const d = snap.docs.find((x) => x.id === "lastRun");
+      $("lastRun").textContent = lastRunText(d ? d.data() : null);
+    }, () => { $("lastRun").textContent = "Last ran: unknown"; });
   })();
 })();
 </script>
