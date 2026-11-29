@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3
+- Apply runs end to end: an Apply click is the go-ahead, so a failed filter or low tier is mentioned once and the job is built anyway; it stops only for a sign-in, a consent, a sensitive answer or Submit, or a hard conflict on the form (e.g. relocation).
+- Batches: several queued jobs are read first, asked about in one batch of questions, and filled in order of urgency, with every apply page opened early so the user can sign in to all at once.
+- A cover letter is built whenever the form has a cover-letter field, not only when it's required.
+- The board's wake-up comment tells claude.ai's own chat (which receives clicks made in a web browser) not to start the job, and the jobscan session takes over any job another Claude started.
+- Form tips for Workday, Oracle, UKG, SuccessFactors and Infor, and a list of answers always left for the user.
+- Board version 0.1.3 (boards republish themselves).
+
 ## 0.1.2
 - Apply always works: pressing Apply saves the job to a queue on the board ("Queued · 2nd in line") before anything else, and the jobscan session works the queue oldest-first, so no click is lost while the session is busy, closed or restarting.
 - Boards update themselves: the next scan or Apply after an update republishes the user's board (same link, all jobs kept), tracked by `board_version`.
