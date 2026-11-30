@@ -29,6 +29,7 @@ Every Claude session in this folder reads this file first. It's written by `/job
 | `applications/postings/` | Saved posting text, one file per `/apply` |
 | `confirmed-facts.md` | Facts beyond the base resume, and the "don't claim" list |
 | `voice-rules.md` | Writing rules for cover letters and notes |
-| `resumes/`, `cover-letters/` | Tailored PDFs, named `YYYY-MM-DD_Company_Role` |
+| `resumes/`, `cover-letters/` | Tailored PDFs, named `YYYY-MM-DD_Company_Role`. No Claude Doc or artifact per tailored resume |
+| `working/resumes/` | Source HTML for each tailored resume, same naming. Deleted when the job is marked applied or skipped |
 
 This folder is private. Don't make it a git repo or put it in a shared or public synced folder.

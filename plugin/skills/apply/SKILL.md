@@ -58,7 +58,7 @@ Pressing Apply on the board saves the job as `status: "queued"` with `queuedAt` 
 ## Step 4. Build (background agents)
 Make only what `apply_outputs[tier]` lists. Launch with the Agent tool, `run_in_background: true`, each with a self-contained prompt naming the jobscan folder path, the posting file, `confirmed-facts.md`, the resume doc URL, `voice-rules.md`, `CLAUDE.md`, and this step's rules. Write out the plugin folder path in each prompt (the folder holding this skill's `scripts/`; skill files an agent reads raw show `${CLAUDE_PLUGIN_ROOT}` unfilled). In `light` mode run the work one after another (lower peak usage; one agent doing resume, then letter, then note is fine); in `full` mode run separate agents in parallel.
 
-**4a. Tailored resume (`resume`).** Follow `/jobscan:tailor-resume` steps 1, 3 and 5 (doc named `YYYY-MM-DD_Company_Role`, PDF in `resumes/`, checked page by page). Skip its gap-question step: the answers are already in `confirmed-facts.md`. Return the doc link and PDF path.
+**4a. Tailored resume (`resume`).** Follow `/jobscan:tailor-resume` steps 1, 3 and 5 (source `working/resumes/YYYY-MM-DD_Company_Role.html`, PDF in `resumes/`, checked page by page). **Never create a Claude Doc or any artifact**; say so in the agent's prompt. Skip its gap-question step: the answers are already in `confirmed-facts.md`. Return the PDF path.
 
 **4b. Cover letter (`cover_letter`, or whenever the form has a cover-letter field, required or not).** As the user, following every rule in `voice-rules.md` (length, opening, banned words, close, sign-off). Built to `cover-letters/YYYY-MM-DD_Company_Role.pdf`: copy `cover-letters/_template.html` to the scratchpad, replace the body with the letter, keep the CSS, run `python -I "${CLAUDE_PLUGIN_ROOT}/scripts/build_pdf.py" <html> <pdf> <scratchpad>/pages --max-pages 1` (`python3` on Mac). Only confirmed facts, with real numbers from the resume. Reread before building: rewrite any line that sounds like a template.
 
@@ -86,6 +86,7 @@ When the agents start, tell the user in one line, then end the turn. They can pr
 
 ## Step 6. Log it
 When the user says it's submitted (or marks it applied on the board): board status `applied` (`ArtifactData` update with `if_version`), tracker row `Applied` with today's date, next step `Follow up <date + 7 days>` (plus `Note to <name>` if one was made), and the file names. If they drop it: board status `skip`, tracker `Withdrawn` (or remove the row if nothing was sent). Close the Chrome tabs used for this job.
+- **Clean up (both cases):** delete `working/resumes/YYYY-MM-DD_Company_Role.html` (the PDF in `resumes/` stays). If an artifact was made for this job anyway (an older version, or claude.ai's own chat), give the user its link in one line and offer to delete it; delete only on their yes.
 
 ## Checklist
 - Posting read from Chrome or the board, never pasted.
@@ -94,3 +95,4 @@ When the user says it's submitted (or marks it applied on the board): board stat
 - Only the outputs `apply_outputs[tier]` lists; every claim traces to the base resume or confirmed facts; writing follows `voice-rules.md`.
 - Form filled only if `form_fill`; "Ask me each time" items blank; not submitted.
 - Board status and tracker row current.
+- No Claude Doc or artifact created for the resume; source HTML deleted once applied or skipped.

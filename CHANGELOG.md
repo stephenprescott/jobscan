@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.5
+- Tailored resumes no longer create a Claude Doc. The resume is written to a local source file (`working/resumes/YYYY-MM-DD_Company_Role.html`) and built to the PDF from there; `/jobscan:apply` deletes the source file when the job is marked applied or skipped. The PDF stays.
+
 ## 0.1.4
 - The board shows when jobscan last ran ("Last ran: Sun, Nov 29, 12:14 PM (12:00 run, 2 new)"), so an empty list reads as "no new jobs", not "the scan didn't run". Every scan records itself in the board's `meta/lastRun` doc, even with no new jobs or a failure.
 - Board version 0.1.4 (boards republish themselves).
