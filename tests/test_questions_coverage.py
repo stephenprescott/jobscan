@@ -35,7 +35,8 @@ DECISIONS = [
 
 CONFIG_KEYS_ASKED = ["state", "home_zip", "max_commute_minutes", "mode", "sources", "window",
                      "window_cap_days", "scan_times", "notify", "fit_bar", "apply_outputs",
-                     "hm_search", "form_fill", "resume_max_pages", "auto_update"]
+                     "hm_search", "form_fill", "resume_max_pages", "auto_update",
+                     "apply_launcher", "daily_reset"]
 
 
 def questions():

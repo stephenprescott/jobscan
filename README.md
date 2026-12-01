@@ -58,7 +58,7 @@ jobscan reads job sites through your own signed-in browser, the way you would, a
 
 If you turned on auto-update during setup, fixes arrive by themselves; type `/reload-plugins` (or start a new session) to load them. Otherwise ask Claude to "update jobscan". Your board updates too: the next scan or Apply after an update republishes it for you, keeping all your jobs.
 
-Open your board inside the Claude desktop app (not a web browser). Every Apply click queues the job either way, but in the app it also wakes your jobscan session right away.
+Press Apply on your board in Chrome (bookmark its link). Every Apply click queues the job wherever you press it, but in Chrome it also wakes your jobscan session right away while that session is running; a board opened on its own inside the Claude desktop app may not be able to wake it. Your jobscan session keeps itself awake with a small daily timer. After you update to 0.1.6, it asks you once about two optional extras: a backup that hands over missed Apply clicks every 15 minutes, and a daily reset that keeps the session short.
 
 ## Getting help
 

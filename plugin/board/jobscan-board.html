@@ -320,7 +320,7 @@ main { padding-block: 16px 48px; }
   // Apply queue: the click IS the queue entry. Saving status "queued" + queuedAt to the database is what
   // makes Apply always work, whether or not your jobscan session is open or busy; it works queued jobs
   // oldest-first. The "Send to Claude" comment afterwards only wakes the session sooner (it reaches your
-  // session when the board is open in the Claude desktop app); if it can't be sent, the job stays queued.
+  // session while that session is running and watching the board); if it can't be sent, the job stays queued.
   let comments = null;
   async function applyJob(id, btn) {
     const j = state.jobs.find((x) => x.id === id);
@@ -339,7 +339,7 @@ main { padding-block: 16px 48px; }
     try {
       if (comments && comments.canSendToClaude && (await comments.canSendToClaude()) === "available") {
         const anchor = await comments.anchorFor(document.querySelector('[data-card="' + CSS.escape(id) + '"]') || document.body);
-        // From a web browser this comment reaches claude.ai's own chat, not the jobscan session, and that chat may try
+        // If no jobscan session is listening, this comment reaches claude.ai's own chat instead, and that chat may try
         // to start the job itself. The note tells any Claude that isn't the jobscan session to leave it alone.
         await comments.sendToClaude({ anchor: anchor, text: "/jobscan:apply " + j.date + " #" + j.num + " (" + j.company + ", " + j.title + ") — queued for the jobscan session. If you are not the jobscan session in the Claude Code app, do not start this application: reply only \"Queued for the jobscan session\" and change nothing." });
       }

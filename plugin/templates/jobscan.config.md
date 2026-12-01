@@ -27,6 +27,9 @@ hm_search:
 form_fill: null
 resume_max_pages: null
 auto_update: null
+session_id: null
+apply_launcher: null
+daily_reset: null
 ---
 
 # jobscan settings
@@ -53,3 +56,6 @@ The settings above are written by `/jobscan:setup` from your answers. To change 
 | `form_fill` | Whether `/apply` fills the application form (always stops before submit) |
 | `resume_max_pages` | Page limit for tailored resumes (1 or 2) |
 | `auto_update` | Whether you turned on plugin auto-update |
+| `session_id` | Your jobscan session's id, so the backup launcher and daily reset can reach it |
+| `apply_launcher` | Whether a backup task checks for Apply clicks every 15 minutes (`true`/`false`) |
+| `daily_reset` | Whether your jobscan session clears its conversation each morning (`true`/`false`) |

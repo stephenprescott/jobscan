@@ -387,5 +387,17 @@ Paths are inside the user's jobscan folder. `config` = `jobscan.config.md`. Any 
 ### pin_board
 - Asks: Pin the board to your Claude sidebar?
 - Choices: Yes; no.
-- Recommended: Yes, if you'll open it daily.
+- Recommended: Yes, if you'll open it daily to read jobs. Say that Apply clicks made on the board opened from the sidebar may not wake this session (they still queue); for instant starts, press Apply on the board in Chrome.
 - Writes: setup-progress.md (answer); pin with the Artifact tool if yes.
+
+### apply_launcher
+- Asks: Add a backup that checks for Apply clicks every 15 minutes and hands them to this session, in case a click doesn't wake it (for example after a restart)?
+- Choices: Yes; no.
+- Recommended: Yes on a Max plan; no on Pro (it runs 96 small checks a day, and this session already keeps itself awake).
+- Writes: jobscan.config.md: `apply_launcher` (`true`/`false`); set up per finish.md § Apply launcher.
+
+### daily_reset
+- Asks: Clear this session's conversation each morning so it stays short (shorter sessions use less of your plan on every turn)? Jobs and settings aren't affected, and the old conversation stays recoverable.
+- Choices: Yes; no.
+- Recommended: Yes. It needs one permission line you add yourself (Claude gives you the command).
+- Writes: jobscan.config.md: `daily_reset` (`true`/`false`); set up per finish.md § Daily reset.
