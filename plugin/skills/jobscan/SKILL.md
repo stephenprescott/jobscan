@@ -96,3 +96,6 @@ Board: `board_url`. Load the `ArtifactData` tool (ToolSearch "select:ArtifactDat
 - Close the tabs this run opened.
 - If `notify` is true: one desktop notification (ToolSearch "select:PushNotification", status "proactive"; skip it if unavailable), under 200 characters: "Jobscan: N meet your bar, M new total" plus the top job if any, or the block/stop/failure.
 - Report in 3 lines: counts by tier, top 3 jobs (company, title, Want/Match), sources searched (X of Y) with any blocks.
+
+## Before output leaves
+If the `humanizer` skill is installed, run any reader-facing text this skill produces through it before the text is sent, published or handed over. Leave code, commands, data and quotes unchanged.

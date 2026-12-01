@@ -109,3 +109,6 @@ When the user says it's submitted (or marks it applied on the board): board stat
 - Form filled only if `form_fill`; "Ask me each time" items blank; not submitted.
 - Board status and tracker row current.
 - No Claude Doc or artifact created for the resume; source HTML deleted once applied or skipped.
+
+## Before output leaves
+If the `humanizer` skill is installed, run any reader-facing text this skill produces through it before the text is sent, published or handed over. Leave code, commands, data and quotes unchanged.

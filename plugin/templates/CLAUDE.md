@@ -33,3 +33,6 @@ Every Claude session in this folder reads this file first. It's written by `/job
 | `working/resumes/` | Source HTML for each tailored resume, same naming. Deleted when the job is marked applied or skipped |
 
 This folder is private. Don't make it a git repo or put it in a shared or public synced folder.
+
+## Humanize before anything leaves
+If the `humanizer` skill is installed, run any text from this project through it before the text is sent, posted, published or handed over as a finished deliverable. Leave code, data and quotes unchanged.

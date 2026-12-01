@@ -46,3 +46,6 @@ Rough time: phases 1–2 take the longest (installing, and the resume interview,
 - Never store passwords, Social Security number, date of birth, driver's license or bank details.
 - The jobscan folder must never be a git repo or sit in a shared or public synced folder.
 - Nothing about why they left a job unless they give the exact wording.
+
+## Before output leaves
+If the `humanizer` skill is installed, run any reader-facing text this skill produces through it before the text is sent, published or handed over. Leave code, commands, data and quotes unchanged.

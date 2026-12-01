@@ -53,3 +53,6 @@ Goal: a strong, honest, tailored resume in one pass, with as few round trips as 
 - The hiring-contact note is given, ready to paste, following `voice-rules.md`.
 - Concerns (pay, fit, travel, verification) are stated in a few lines.
 - Nothing about why the user left any job unless they supplied the wording.
+
+## Before output leaves
+If the `humanizer` skill is installed, run any reader-facing text this skill produces through it before the text is sent, published or handed over. Leave code, commands, data and quotes unchanged.
